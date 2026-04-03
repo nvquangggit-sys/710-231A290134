@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Products</title>
+<style>
+body{font-family:Arial}
+.container{display:flex;flex-wrap:wrap;gap:20px}
+.card{border:1px solid #ccc;padding:10px;width:200px}
+</style>
+</head>
+
+<body>
+
+<h2>Tìm sản phẩm</h2>
+<input id="search" placeholder="Nhập tên...">
+<button onclick="searchProduct()">Search</button>
+<p id="msg"></p>
+
+<div class="container" id="list"></div>
+
+<script>
+const products=[
+{name:"iPhone 15",price:1000},
+{name:"Samsung S24",price:900},
+{name:"Macbook M3",price:1500},
+{name:"AirPods Pro",price:250},
+{name:"Apple Watch",price:400}
+]
+
+function render(arr){
+ const list=document.getElementById("list")
+ list.innerHTML=""
+ arr.forEach(p=>{
+  list.innerHTML+=`<div class="card">
+  <h4>${p.name}</h4>
+  <p>$${p.price}</p>
+  </div>`
+ })
+}
+render(products)
+
+function sanitize(str){
+ return str.replace(/[<>]/g,"")
+}
+
+function searchProduct(){
+ let keyword=sanitize(document.getElementById("search").value.toLowerCase())
+ let result=products.filter(p=>p.name.toLowerCase().includes(keyword))
+ document.getElementById("msg").innerText=result.length? "":"Không tìm thấy!"
+ render(result)
+}
+</script>
+
+</body>
+</html>

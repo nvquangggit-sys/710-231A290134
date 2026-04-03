@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Trả lời lý thuyết</title>
+
+<style>
+body{
+  font-family: Arial;
+  max-width: 900px;
+  margin: auto;
+  line-height: 1.8;
+  background:#f4f6f8;
+  padding:20px;
+}
+h1{ text-align:center; color:#2c3e50 }
+h2{ color:#2980b9; margin-top:30px }
+code{
+  background:#eee;
+  padding:4px 6px;
+  display:block;
+  margin:10px 0;
+}
+</style>
+</head>
+
+<body>
+
+<h1>TRẢ LỜI LÝ THUYẾT – ĐỀ THI KẾT THÚC HP</h1>
+
+<!-- CÂU 1 -->
+<h2>Câu 1: position absolute vs relative</h2>
+
+<h3>position: relative</h3>
+<ul>
+<li>Phần tử vẫn nằm trong luồng bình thường (normal flow).</li>
+<li>Định vị so với chính vị trí ban đầu của nó.</li>
+<li>Không ảnh hưởng phần tử khác.</li>
+</ul>
+
+<code>
+div { position: relative; top:10px; left:20px; }
+</code>
+
+<h3>position: absolute</h3>
+<ul>
+<li>Phần tử bị loại khỏi luồng.</li>
+<li>Định vị theo phần tử cha gần nhất có position ≠ static.</li>
+<li>Nếu không có → theo body.</li>
+<li>Không chiếm không gian layout.</li>
+</ul>
+
+<code>
+.parent{position:relative}
+.child{position:absolute;top:0;right:0}
+</code>
+
+<h3>So sánh & Responsive</h3>
+<ul>
+<li>relative: dùng trong layout chính</li>
+<li>absolute: dùng overlay, icon, badge</li>
+<li>Dùng sai absolute → dễ vỡ layout mobile</li>
+<li>Cần kết hợp Flexbox + Media Query</li>
+</ul>
+
+<!-- CÂU 2 -->
+<h2>Câu 2: Domain – Hosting – DNS</h2>
+
+<h3>Quy trình</h3>
+<ol>
+<li>Đăng ký domain (mysite.com)</li>
+<li>Mua hosting</li>
+<li>Upload code</li>
+<li>Trỏ domain → hosting</li>
+</ol>
+
+<h3>DNS là gì?</h3>
+<p>DNS chuyển đổi tên miền → địa chỉ IP để trình duyệt tìm đúng server.</p>
+
+<h3>Công cụ deploy miễn phí</h3>
+<ul>
+<li>GitHub Pages</li>
+<li>Netlify</li>
+</ul>
+
+<h3>Rủi ro bảo mật</h3>
+<ul>
+<li>Không dùng HTTPS → dễ bị đánh cắp dữ liệu</li>
+<li>Cấu hình DNS sai → bị chuyển hướng</li>
+<li>Lộ API key</li>
+</ul>
+
+<p><b>Khắc phục:</b> HTTPS, bảo mật key, kiểm tra DNS.</p>
+
+<!-- CÂU 3 -->
+<h2>Câu 3: var vs let vs const</h2>
+
+<table border="1" cellpadding="8">
+<tr>
+<th></th><th>var</th><th>let</th><th>const</th>
+</tr>
+<tr>
+<td>Scope</td><td>function</td><td>block</td><td>block</td>
+</tr>
+<tr>
+<td>Hoisting</td><td>có</td><td>có (TDZ)</td><td>có (TDZ)</td>
+</tr>
+<tr>
+<td>Gán lại</td><td>có</td><td>có</td><td>không</td>
+</tr>
+</table>
+
+<h3>Lỗi thường gặp</h3>
+<code>
+for(var i=0;i<3;i++){
+ setTimeout(()=>console.log(i),1000)
+}
+// Kết quả: 3 3 3
+</code>
+
+<h3>Cách sửa</h3>
+<code>
+for(let i=0;i<3;i++){
+ setTimeout(()=>console.log(i),1000)
+}
+// Kết quả: 0 1 2
+</code>
+
+<h3>Debug DevTools</h3>
+<ul>
+<li>F12 → Console</li>
+<li>Đặt breakpoint</li>
+<li>Kiểm tra giá trị biến</li>
+</ul>
+
+<p><b>Kết luận:</b> Hạn chế dùng var, ưu tiên const.</p>
+
+<!-- CÂU 4 -->
+<h2>Câu 4: Event Delegation</h2>
+
+<h3>Khái niệm</h3>
+<ul>
+<li>Gắn sự kiện cho phần tử cha.</li>
+<li>Dựa trên cơ chế Event Bubbling.</li>
+</ul>
+
+<code>
+document.getElementById("list").addEventListener("click", function(e){
+ if(e.target.tagName==="LI"){
+   console.log(e.target.innerText)
+ }
+})
+</code>
+
+<h3>Lợi ích</h3>
+<ul>
+<li>Không cần gắn event cho từng phần tử</li>
+<li>Phù hợp danh sách động</li>
+<li>Tăng hiệu suất, dễ bảo trì</li>
+</ul>
+
+</body>
+</html>

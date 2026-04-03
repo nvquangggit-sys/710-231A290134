@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Register</title>
+<style>
+form{max-width:300px;margin:auto;display:flex;flex-direction:column;gap:10px}
+</style>
+</head>
+
+<body>
+
+<form id="form">
+<input id="name" placeholder="Tên">
+<input id="email" placeholder="Email">
+<input id="pass" type="password" placeholder="Password">
+<label><input type="checkbox" id="agree"> Đồng ý điều khoản</label>
+<button>Đăng ký</button>
+<p id="msg"></p>
+</form>
+
+<script>
+document.getElementById("form").addEventListener("submit",function(e){
+ e.preventDefault()
+
+ let email=emailValidate()
+ let pass=passValidate()
+ let agree=document.getElementById("agree").checked
+
+ if(!email || !pass || !agree){
+  msg.innerText="Dữ liệu không hợp lệ"
+  return
+ }
+
+ localStorage.setItem("user",
+ JSON.stringify({
+  name:name.value,
+  email:email.value
+ }))
+
+ msg.innerText="Đăng ký thành công"
+})
+
+function emailValidate(){
+ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)
+}
+
+function passValidate(){
+ return /(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}/.test(pass.value)
+}
+</script>
+
+</body>
+</html>
